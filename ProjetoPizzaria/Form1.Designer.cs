@@ -44,10 +44,10 @@
             this.btnCalcular = new System.Windows.Forms.Button();
             this.btnSair = new System.Windows.Forms.Button();
             this.grpOpcionais = new System.Windows.Forms.GroupBox();
-            this.chkBorda = new System.Windows.Forms.CheckBox();
-            this.chkCebola = new System.Windows.Forms.CheckBox();
-            this.chkCatupiry = new System.Windows.Forms.CheckBox();
             this.chkTempero = new System.Windows.Forms.CheckBox();
+            this.chkCatupiry = new System.Windows.Forms.CheckBox();
+            this.chkCebola = new System.Windows.Forms.CheckBox();
+            this.chkBorda = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPedido)).BeginInit();
             this.grpOpcionais.SuspendLayout();
             this.SuspendLayout();
@@ -190,25 +190,15 @@
             this.grpOpcionais.TabStop = false;
             this.grpOpcionais.Text = "ESCOLHA OPCIONAIS";
             // 
-            // chkBorda
+            // chkTempero
             // 
-            this.chkBorda.AutoSize = true;
-            this.chkBorda.Location = new System.Drawing.Point(6, 23);
-            this.chkBorda.Name = "chkBorda";
-            this.chkBorda.Size = new System.Drawing.Size(107, 17);
-            this.chkBorda.TabIndex = 0;
-            this.chkBorda.Text = "Borda Recheada";
-            this.chkBorda.UseVisualStyleBackColor = true;
-            // 
-            // chkCebola
-            // 
-            this.chkCebola.AutoSize = true;
-            this.chkCebola.Location = new System.Drawing.Point(6, 46);
-            this.chkCebola.Name = "chkCebola";
-            this.chkCebola.Size = new System.Drawing.Size(114, 17);
-            this.chkCebola.TabIndex = 1;
-            this.chkCebola.Text = "Cebola Sem Choro";
-            this.chkCebola.UseVisualStyleBackColor = true;
+            this.chkTempero.AutoSize = true;
+            this.chkTempero.Location = new System.Drawing.Point(6, 92);
+            this.chkTempero.Name = "chkTempero";
+            this.chkTempero.Size = new System.Drawing.Size(110, 17);
+            this.chkTempero.TabIndex = 3;
+            this.chkTempero.Text = "Tempero Do Chef";
+            this.chkTempero.UseVisualStyleBackColor = true;
             // 
             // chkCatupiry
             // 
@@ -220,15 +210,25 @@
             this.chkCatupiry.Text = "Catupiry Original";
             this.chkCatupiry.UseVisualStyleBackColor = true;
             // 
-            // chkTempero
+            // chkCebola
             // 
-            this.chkTempero.AutoSize = true;
-            this.chkTempero.Location = new System.Drawing.Point(6, 92);
-            this.chkTempero.Name = "chkTempero";
-            this.chkTempero.Size = new System.Drawing.Size(110, 17);
-            this.chkTempero.TabIndex = 3;
-            this.chkTempero.Text = "Tempero Do Chef";
-            this.chkTempero.UseVisualStyleBackColor = true;
+            this.chkCebola.AutoSize = true;
+            this.chkCebola.Location = new System.Drawing.Point(6, 46);
+            this.chkCebola.Name = "chkCebola";
+            this.chkCebola.Size = new System.Drawing.Size(114, 17);
+            this.chkCebola.TabIndex = 1;
+            this.chkCebola.Text = "Cebola Sem Choro";
+            this.chkCebola.UseVisualStyleBackColor = true;
+            // 
+            // chkBorda
+            // 
+            this.chkBorda.AutoSize = true;
+            this.chkBorda.Location = new System.Drawing.Point(6, 23);
+            this.chkBorda.Name = "chkBorda";
+            this.chkBorda.Size = new System.Drawing.Size(107, 17);
+            this.chkBorda.TabIndex = 0;
+            this.chkBorda.Text = "Borda Recheada";
+            this.chkBorda.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -253,6 +253,7 @@
             this.Controls.Add(this.lblValorPizza);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPedido)).EndInit();
             this.grpOpcionais.ResumeLayout(false);
             this.grpOpcionais.PerformLayout();
