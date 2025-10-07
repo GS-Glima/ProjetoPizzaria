@@ -10,7 +10,7 @@ namespace ProjetoPizzaria
 {
    class conexao
     {//instânciando o mysqlconnection
-        MySqlConnection con = new MySqlConnection("Data Source=localhost;Initial Catalog=BDPIZZA;user=root;pwd=12345678");
+        MySqlConnection con = new MySqlConnection("Data Source=localhost;Initial Catalog=dbpizza;user=root;pwd=12345678");
 
         public static string msg;
 

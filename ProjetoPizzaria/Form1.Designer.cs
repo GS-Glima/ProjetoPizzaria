@@ -34,9 +34,9 @@
             this.lblPesquisar = new System.Windows.Forms.Label();
             this.txtValorPizza = new System.Windows.Forms.TextBox();
             this.txtValorOpcionais = new System.Windows.Forms.TextBox();
-            this.txtPesquisa = new System.Windows.Forms.TextBox();
+            this.txtPesquisar = new System.Windows.Forms.TextBox();
             this.txtValorPagar = new System.Windows.Forms.TextBox();
-            this.textBox5 = new System.Windows.Forms.TextBox();
+            this.txtCodigo = new System.Windows.Forms.TextBox();
             this.cmbTamanhoPizza = new System.Windows.Forms.ComboBox();
             this.dgvPedido = new System.Windows.Forms.DataGridView();
             this.btnNovo = new System.Windows.Forms.Button();
@@ -103,12 +103,13 @@
             this.txtValorOpcionais.Size = new System.Drawing.Size(127, 20);
             this.txtValorOpcionais.TabIndex = 5;
             // 
-            // txtPesquisa
+            // txtPesquisar
             // 
-            this.txtPesquisa.Location = new System.Drawing.Point(381, 183);
-            this.txtPesquisa.Name = "txtPesquisa";
-            this.txtPesquisa.Size = new System.Drawing.Size(148, 20);
-            this.txtPesquisa.TabIndex = 6;
+            this.txtPesquisar.Location = new System.Drawing.Point(381, 183);
+            this.txtPesquisar.Name = "txtPesquisar";
+            this.txtPesquisar.Size = new System.Drawing.Size(148, 20);
+            this.txtPesquisar.TabIndex = 6;
+            this.txtPesquisar.TextChanged += new System.EventHandler(this.txtPesquisar_TextChanged_1);
             // 
             // txtValorPagar
             // 
@@ -117,12 +118,12 @@
             this.txtValorPagar.Size = new System.Drawing.Size(89, 20);
             this.txtValorPagar.TabIndex = 7;
             // 
-            // textBox5
+            // txtCodigo
             // 
-            this.textBox5.Location = new System.Drawing.Point(79, 34);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(100, 20);
-            this.textBox5.TabIndex = 8;
+            this.txtCodigo.Location = new System.Drawing.Point(79, 34);
+            this.txtCodigo.Name = "txtCodigo";
+            this.txtCodigo.Size = new System.Drawing.Size(100, 20);
+            this.txtCodigo.TabIndex = 8;
             // 
             // cmbTamanhoPizza
             // 
@@ -141,6 +142,7 @@
             this.dgvPedido.Size = new System.Drawing.Size(606, 120);
             this.dgvPedido.TabIndex = 11;
             this.dgvPedido.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPedido_CellContentClick);
+            this.dgvPedido.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dgvPedido_MouseDoubleClick);
             // 
             // btnNovo
             // 
@@ -159,6 +161,7 @@
             this.btnSalvar.TabIndex = 13;
             this.btnSalvar.Text = "Salvar";
             this.btnSalvar.UseVisualStyleBackColor = true;
+            this.btnSalvar.Click += new System.EventHandler(this.btnSalvar_Click);
             // 
             // btnCalcular
             // 
@@ -244,9 +247,9 @@
             this.Controls.Add(this.btnNovo);
             this.Controls.Add(this.dgvPedido);
             this.Controls.Add(this.cmbTamanhoPizza);
-            this.Controls.Add(this.textBox5);
+            this.Controls.Add(this.txtCodigo);
             this.Controls.Add(this.txtValorPagar);
-            this.Controls.Add(this.txtPesquisa);
+            this.Controls.Add(this.txtPesquisar);
             this.Controls.Add(this.txtValorOpcionais);
             this.Controls.Add(this.txtValorPizza);
             this.Controls.Add(this.lblPesquisar);
@@ -272,9 +275,9 @@
         private System.Windows.Forms.Label lblPesquisar;
         private System.Windows.Forms.TextBox txtValorPizza;
         private System.Windows.Forms.TextBox txtValorOpcionais;
-        private System.Windows.Forms.TextBox txtPesquisa;
+        private System.Windows.Forms.TextBox txtPesquisar;
         private System.Windows.Forms.TextBox txtValorPagar;
-        private System.Windows.Forms.TextBox textBox5;
+        private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.ComboBox cmbTamanhoPizza;
         private System.Windows.Forms.DataGridView dgvPedido;
         private System.Windows.Forms.Button btnNovo;

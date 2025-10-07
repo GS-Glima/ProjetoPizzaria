@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,6 +13,9 @@ namespace ProjetoPizzaria
 {
     public partial class Form1 : Form
     {
+
+        //instanciando a classe conexão
+        conexao con = new conexao();
         public Form1()
         {
             InitializeComponent();
@@ -24,9 +28,9 @@ namespace ProjetoPizzaria
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            cmbTamanhoPizza.Items.Add("Pequena - R$20,00");
-            cmbTamanhoPizza.Items.Add("Média - R$30,00");
-            cmbTamanhoPizza.Items.Add("Grande - R$50,00");
+            cmbTamanhoPizza.Items.Add("Pequena");
+            cmbTamanhoPizza.Items.Add("Média");
+            cmbTamanhoPizza.Items.Add("Grande");
         }
 
         private void dgvPedido_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -67,7 +71,7 @@ namespace ProjetoPizzaria
             }
             if (chkCatupiry.Checked == true)
             {
-                valorOpcao = valorOpcao + 4.5;
+                valorOpcao = valorOpcao + 4;
             }
             else
             {
@@ -79,5 +83,107 @@ namespace ProjetoPizzaria
             txtValorPagar.Text = Convert.ToString(valorTotal);
         
     }
+
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            //vefifica os campos
+            if (txtValorPizza.Text == "")
+            {
+                MessageBox.Show("Campo Obrigatório");
+                txtValorPizza.Focus();
+            }
+            else if (txtValorOpcionais.Text == "")
+            {
+                MessageBox.Show("Campo Obrigatório");
+                txtValorOpcionais.Focus();
+            }
+            else if (txtValorPagar.Text == "")
+            {
+                MessageBox.Show("Campo Obrigatório");
+                txtValorPagar.Focus();
+            }
+            else
+            {
+                //tratamento de erros
+                try
+                {
+                    //inserindo dados no banco de dados
+                    string sql = "insert into tbPedido(tipoPizza,valorPizza,valorOpcao,valorTotal) values(@pizza,@vpizza,@vopcao,@total)";
+                    MySqlCommand cmd = new MySqlCommand(sql, con.ConnectarBD());
+                    cmd.Parameters.Add("@pizza", MySqlDbType.Text).Value = cmbTamanhoPizza.Text;
+                    cmd.Parameters.Add("@vpizza", MySqlDbType.Text).Value = txtValorPizza.Text;
+                    cmd.Parameters.Add("@vopcao", MySqlDbType.Text).Value = txtValorOpcionais.Text;
+                    cmd.Parameters.Add("@total", MySqlDbType.Text).Value = txtValorPagar.Text;
+                    //executa a ação
+                    cmd.ExecuteNonQuery();
+
+                    MessageBox.Show("Dados cadastrados com Sucesso !!!");
+                    cmbTamanhoPizza.Text = "";
+                    txtValorPizza.Text = "";
+                    txtValorOpcionais.Text = "";
+                    txtValorPagar.Text = "";
+                    cmbTamanhoPizza.Focus();
+                    con.DesConnectarBD();
+
+                }
+                catch (Exception erro)
+                {
+                    MessageBox.Show(erro.Message);
+                }
+            }
+        }
+
+        private void dgvPedido_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            CarregarPedidos();
+        }
+        //Método que vai carregar informações do datagrid
+        public void CarregarPedidos()
+        {
+            try
+            {
+                txtCodigo.Text = dgvPedido.SelectedRows[0].Cells[0].Value.ToString();
+                cmbTamanhoPizza.Text = dgvPedido.SelectedRows[0].Cells[1].Value.ToString();
+                txtValorPizza.Text = dgvPedido.SelectedRows[0].Cells[2].Value.ToString();
+                txtValorOpcionais.Text = dgvPedido.SelectedRows[0].Cells[3].Value.ToString();
+                txtValorPagar.Text = dgvPedido.SelectedRows[0].Cells[4].Value.ToString();
+
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show("Erros ao clicar" + error);
+            }
+
+        }
+
+        private void txtPesquisar_TextChanged_1(object sender, EventArgs e)
+        {
+            if (txtPesquisar.Text != "")
+            {
+                try
+                {
+                    con.ConnectarBD();
+                    MySqlCommand cmd = new MySqlCommand();
+                    cmd.CommandText = "select * from tbPedido";
+
+                    cmd.Connection = con.ConnectarBD();
+                    MySqlDataAdapter da = new MySqlDataAdapter();
+                    DataTable dt = new DataTable();
+                    da.SelectCommand = cmd;
+                    da.Fill(dt);
+                    dgvPedido.DataSource = dt;
+                    con.DesConnectarBD();
+                }
+                catch (Exception error)
+                {
+                    MessageBox.Show(error.Message);
+                }
+            }
+            else
+            {
+                //deixa o datagrid limpo
+                dgvPedido.DataSource = null;
+            }
+        }
     }
 }
